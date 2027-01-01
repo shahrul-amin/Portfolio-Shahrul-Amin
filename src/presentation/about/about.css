@@ -1,0 +1,22 @@
+/* The About section. */
+.statement {
+  max-width: 21ch;
+  font-size: clamp(30px, 4.9vw, 74px);
+  font-weight: 850;
+  font-stretch: 118%;
+  line-height: 1.04;
+}
+
+.about-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px clamp(32px, 5vw, 72px);
+  margin-top: clamp(56px, 7vw, 104px);
+}
+
+.about-cols p { margin-top: 14px; }
+.about-close { margin-top: clamp(48px, 6vw, 80px); color: var(--color-soft); }
+
+@media (max-width: 760px) {
+  .about-cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,18 @@
+/* The street drawing and its caption. */
+.scene { display: flex; flex-direction: column; min-height: 0; height: 100%; justify-content: center; }
+.scene svg { display: block; width: 100%; min-height: 0; max-height: 58svh; }
+.scene figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+.scene text { font-family: var(--font-sans); font-weight: 700; font-size: 25px; }
+.scene .scene-unknown { font-size: 76px; font-weight: 900; }
+.scene-state { opacity: 0; transition: opacity 0.35s var(--ease-settle); }
+.scene-state.is-on { opacity: 1; }
+
+@media (max-width: 760px) {
+  .scene { flex: 0 1 auto; height: auto; }
+  .scene svg { max-height: 30svh; }
+  .scene figcaption { margin-top: 4px; font-size: 13px; }
+}
+
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+  .scene svg { height: auto; max-height: none; }
+}

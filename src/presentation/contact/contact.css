@@ -1,0 +1,44 @@
+/* The Contact section: email, form and footer links. */
+.contact-heading {
+  max-width: 14ch;
+  font-size: clamp(40px, 8.2vw, 128px);
+  font-weight: 850;
+  font-stretch: 118%;
+}
+
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: clamp(64px, 7vw, 104px); }
+
+.contact-email a {
+  font-size: clamp(17px, 5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 820px; margin-top: clamp(64px, 8vw, 112px); }
+.form-wide { grid-column: 1 / -1; }
+.form label { display: block; margin-bottom: 8px; font-weight: 700; }
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+}
+
+textarea.field { min-height: 168px; resize: vertical; }
+.form-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.form-status { font-weight: 700; max-width: 48ch; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: clamp(72px, 9vw, 128px); }
+.foot li:last-child { margin-left: auto; }
+.contact { padding-bottom: 32px; }
+
+@media (max-width: 760px) {
+  .form { grid-template-columns: 1fr; }
+  .foot li:last-child { margin-left: 0; }
+}

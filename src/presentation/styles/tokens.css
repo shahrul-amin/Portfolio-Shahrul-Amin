@@ -1,0 +1,31 @@
+/* The font, colours, easing and spacing that every other stylesheet uses. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --color-taxi: #ffc400;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-pale: #dfe7ff;
+  --color-blue: #0a3cff;
+  --color-soft: #4a4a4a;
+
+  --font-sans: "Archivo", Arial, sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: max(16px, 5vw);
+  --header: 72px;
+  --section-pad: clamp(88px, 12vw, 180px);
+}
+
+@media (max-width: 760px) {
+  :root { --header: 64px; --section-pad: 116px; }
+}

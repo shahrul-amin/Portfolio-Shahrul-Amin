@@ -1,0 +1,42 @@
+/* The fixed header. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: var(--header);
+}
+
+.header-name {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+}
+
+.header-nav { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+
+.header-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline transparent 3px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.25s var(--ease-settle), color 0.25s var(--ease-settle);
+}
+
+.header-nav a:hover { color: var(--link-hover); }
+.header-nav a[aria-current] { text-decoration-color: currentColor; }
+.header-row > .header-menu { display: none; }
+
+@media (max-width: 760px) {
+  .header-nav, .header-row > .btn { display: none; }
+  .header-row > .header-menu { display: inline-flex; }
+}

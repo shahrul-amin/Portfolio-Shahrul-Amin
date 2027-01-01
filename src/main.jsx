@@ -1,27 +1,19 @@
-/**
- * @copyrights 2025 shahrul-amin
- * @license Apache-2.0
- */
+/** Starts the app: creates the services, then renders the page with them. */
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "lenis/dist/lenis.css";
+import AppServices from "./AppServices.js";
+import App from "./presentation/App.jsx";
+import { ServicesContext } from "./presentation/core/ServicesContext.js";
+import "./presentation/styles/index.css";
 
-/**
- * Node modules
- */
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+const services = new AppServices();
+services.start();
 
-/**
- * Components
- */
-import App from './App.jsx';
-
-/**
- * CSS Link
- */
-import './index.css'
-import 'lenis/dist/lenis.css'
-
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <ServicesContext value={services}>
+      <App />
+    </ServicesContext>
   </StrictMode>,
-)
+);

@@ -1,0 +1,7 @@
+/* The boxes of the drawing game. */
+.hero.is-drawable { cursor: crosshair; }
+.hero.is-drawing { user-select: none; }
+
+.draw-box, .draw-truth { position: absolute; top: 0; left: 0; display: none; pointer-events: none; }
+.draw-box { border: 3px solid var(--color-ink); }
+.draw-truth { border: 3px dashed var(--color-blue); }

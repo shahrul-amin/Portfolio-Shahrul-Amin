@@ -1,6 +1,6 @@
 # Portfolio - Shahrul Amin
 
-Modern portfolio website with dynamic content management, featuring serverless architecture and database integration.
+My portfolio website. The projects and skills shown on it are stored in Supabase.
 
 ## Technology Stack
 
@@ -9,14 +9,34 @@ Modern portfolio website with dynamic content management, featuring serverless a
 - React 19.0.0
 - Vite 6.4.1
 - TailwindCSS 4.0.9
-- GSAP 3.12.7
-- Lenis (smooth scroll)
+- Lenis 1.2.3 (smooth scroll)
+- Archivo variable font, self-hosted
 
 ### Backend
 
 - Vercel Serverless Functions
 - Supabase PostgreSQL
 - RESTful API architecture
+
+## Project structure
+
+```
+api/                 Vercel routes, one file each
+server/              What the routes use
+  endpoints/         Answer a request
+  repositories/      Read from Supabase
+src/
+  main.jsx           Starts the app
+  AppServices.js     Builds the shared objects and connects them
+  content/           The text and data on the page
+  domain/            Plain objects and rules, such as Project and Box
+  application/       State, such as the contact form's status
+  infrastructure/    The API, the form service and the browser
+  presentation/      One folder per section: view, controller and styles
+supabase/            SQL for the database
+```
+
+`domain` imports nothing from the other folders, and `application` imports nothing from `infrastructure` or `presentation`. React components only draw the page. Behaviour lives in controller classes, which extend `Controller` or `FrameController` in `src/presentation/core`.
 
 ## Installation
 

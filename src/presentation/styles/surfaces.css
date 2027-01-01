@@ -1,0 +1,32 @@
+/* The five background colours. Each one sets its own text, button, link and focus colours, and the components read them. */
+.on-taxi, .on-paper, .on-pale, .on-ink, .on-blue {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.on-taxi, .on-paper, .on-pale {
+  --fg: var(--color-ink);
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-paper);
+  --btn-hover-bg: var(--color-blue);
+  --btn-hover-fg: var(--color-paper);
+  --link-hover: var(--color-blue);
+  --focus: var(--color-blue);
+}
+
+.on-taxi { --bg: var(--color-taxi); }
+.on-paper { --bg: var(--color-paper); }
+.on-pale { --bg: var(--color-pale); }
+
+.on-ink, .on-blue {
+  --fg: var(--color-paper);
+  --btn-bg: var(--color-paper);
+  --btn-fg: var(--color-ink);
+  --btn-hover-bg: var(--color-taxi);
+  --btn-hover-fg: var(--color-ink);
+  --link-hover: var(--color-taxi);
+  --focus: var(--color-paper);
+}
+
+.on-ink { --bg: var(--color-ink); }
+.on-blue { --bg: var(--color-blue); }

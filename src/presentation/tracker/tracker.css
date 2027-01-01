@@ -1,0 +1,43 @@
+/* The travelling bounding box. Its colour comes from the surface under its target. */
+.tracker {
+  --box: var(--color-blue);
+  --on-box: var(--color-paper);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border: 3px solid var(--box);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition: opacity 0.2s linear, border-color 0.2s linear;
+}
+
+.tracker[data-tone="taxi"] { --box: var(--color-taxi); --on-box: var(--color-ink); }
+.tracker[data-tone="ink"] { --box: var(--color-ink); --on-box: var(--color-paper); }
+.tracker[data-tone="paper"] { --box: var(--color-paper); --on-box: var(--color-blue); }
+
+.tracker i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--box);
+}
+
+.tracker i:nth-of-type(1) { top: -6px; left: -6px; }
+.tracker i:nth-of-type(2) { top: -6px; right: -6px; }
+.tracker i:nth-of-type(3) { bottom: -6px; left: -6px; }
+.tracker i:nth-of-type(4) { bottom: -6px; right: -6px; }
+
+.tracker-label {
+  position: absolute;
+  right: -3px;
+  bottom: calc(100% + 3px);
+  padding: 4px 9px;
+  background: var(--box);
+  color: var(--on-box);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}

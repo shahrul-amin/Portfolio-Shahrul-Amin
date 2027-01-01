@@ -1,0 +1,26 @@
+/* The full-screen menu. */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0 var(--gutter) 24px;
+}
+
+.menu[open] { display: flex; flex-direction: column; animation: menu-in 0.4s var(--ease-settle); }
+.menu::backdrop { background: var(--color-taxi); }
+
+@keyframes menu-in { from { transform: translateY(-24px); } }
+
+.menu-top { display: flex; align-items: center; justify-content: flex-end; height: var(--header); flex: none; }
+.menu-links { margin-block: auto; }
+
+.menu-links a {
+  display: block;
+  padding-block: 0.12em;
+  font-size: min(12vw, 10svh);
+  font-weight: 850;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}

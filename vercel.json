@@ -39,7 +39,19 @@
   "crons": [
     {
       "path": "/api/keep-alive",
-      "schedule": "0 0 */6 * *"
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/keep-alive",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/keep-alive",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/keep-alive",
+      "schedule": "0 19 * * *"
     }
   ]
 }
