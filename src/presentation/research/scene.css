@@ -1,0 +1,55 @@
+/* The street picture: the 3D version with its boxes, and the flat drawing that stands in for it. */
+.scene { display: flex; flex-direction: column; min-height: 0; height: 100%; justify-content: center; }
+.scene-view { position: relative; min-height: 0; }
+.scene svg { display: block; width: 100%; height: 100%; max-height: 58svh; }
+.scene text { font-family: var(--font-sans); font-weight: 700; font-size: 25px; }
+.scene .scene-unknown { font-size: 76px; font-weight: 900; }
+.scene-state { opacity: 0; transition: opacity 0.35s var(--ease-settle); }
+.scene-state.is-on { opacity: 1; }
+
+.scene-stage, .actor-boxes { position: absolute; inset: -14% -3% -3%; }
+.scene-stage canvas { display: block; width: 100%; height: 100%; }
+.actor-boxes { visibility: hidden; }
+.scene-view.is-3d svg { visibility: hidden; }
+.scene-view.is-3d .actor-boxes { visibility: visible; }
+
+.actor-box { position: absolute; top: 0; left: 0; }
+.actor-box::before { content: ""; position: absolute; inset: -4px; border: 3px solid var(--color-blue); }
+
+.actor-box span {
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 4px);
+  padding: 2px 7px;
+  background: var(--color-blue);
+  color: var(--color-paper);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.actor-box b {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.actor-box::before, .actor-box span, .actor-box b { opacity: 0; transition: opacity 0.35s var(--ease-settle); }
+.actor-box.is-found::before, .actor-box.is-found span, .actor-box.is-forgotten b { opacity: 1; }
+
+@media (max-width: 760px) {
+  .scene { flex: 0 1 auto; height: auto; }
+  .scene svg { max-height: 30svh; }
+  .scene-stage, .actor-boxes { inset: 0 -2% -3%; }
+  .actor-box::before { inset: -3px; border-width: 2px; }
+  .actor-box span { left: -3px; bottom: calc(100% + 3px); padding: 1px 4px; font-size: 11px; line-height: 14px; }
+  .actor-box b { font-size: 28px; }
+}
+
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+  .scene svg { height: auto; max-height: none; }
+}

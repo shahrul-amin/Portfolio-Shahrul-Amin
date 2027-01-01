@@ -1,15 +1,11 @@
 /** The first screen: name, one sentence, two links and the portrait. */
 import { GITHUB } from "../../content/profile.js";
 import { useController } from "../core/useController.js";
-import { useServices } from "../core/useServices.js";
-import { useStore } from "../core/useStore.js";
-import DrawBox from "./DrawBox.jsx";
 import HeroNameController from "./HeroNameController.js";
+import PortraitStage from "./portrait/PortraitStage.jsx";
 
 const Hero = () => {
   const heroName = useController(HeroNameController);
-  const { viewport } = useServices();
-  const canDraw = useStore(viewport.drawable);
 
   return (
     <section id="top" ref={heroName.attach} tabIndex={-1} className="hero on-taxi" data-tone="blue" aria-label="Introduction">
@@ -25,7 +21,7 @@ const Hero = () => {
           </p>
 
           <div className="hero-actions">
-            <a data-part="button" href="#work" className="btn">See the work</a>
+            <a href="#work" className="btn">See the work</a>
             <a href={GITHUB} className="link">GitHub</a>
           </div>
         </div>
@@ -33,6 +29,7 @@ const Hero = () => {
         <div className="hero-figure">
           <img
             data-part="portrait"
+            data-form="portrait"
             src="/images/portrait.webp"
             width={999}
             height={1449}
@@ -47,7 +44,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {canDraw && <DrawBox />}
+      <PortraitStage />
     </section>
   );
 };

@@ -1,14 +1,9 @@
-/** Lets other parts of the page point the tracker box at an element, or hide it. */
+/** Lets other parts of the page point the tracker box at an element. */
 export default class TrackerFocus {
   #pointed = null;
-  #isHidden = false;
 
   get pointed() {
     return this.#pointed;
-  }
-
-  get isHidden() {
-    return this.#isHidden;
   }
 
   pointAt(element) {
@@ -17,13 +12,5 @@ export default class TrackerFocus {
 
   release() {
     this.#pointed = null;
-  }
-
-  hide() {
-    this.#isHidden = true;
-  }
-
-  show() {
-    this.#isHidden = false;
   }
 }

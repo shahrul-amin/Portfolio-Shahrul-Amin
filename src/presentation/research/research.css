@@ -60,7 +60,7 @@
 
 @media (max-height: 560px), (prefers-reduced-motion: reduce) {
   .research { height: auto; }
-  .research-pin { position: static; height: auto; padding-block: var(--section-pad); }
+  .research-pin { position: relative; height: auto; padding-block: var(--section-pad); }
   .research-grid { flex: none; margin-top: 48px; }
   .step-body { grid-template-rows: 1fr; visibility: visible; transition: none; }
 }

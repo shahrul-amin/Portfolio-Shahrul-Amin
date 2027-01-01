@@ -1,5 +1,6 @@
 /** The About section: a large statement and three short columns. */
 import { FOCUS_AREAS, STATEMENT } from "../../content/about.js";
+import CompanionSpot from "../companion/CompanionSpot.jsx";
 import { useController } from "../core/useController.js";
 import { BOX_TONES } from "../tracker/boxTones.js";
 import StatementController from "./StatementController.js";
@@ -9,7 +10,8 @@ const About = () => {
 
   return (
     <section id="about" tabIndex={-1} className="section on-paper" data-tone={BOX_TONES.paper} aria-label="About">
-      <div className="wrap">
+      <div className="wrap about-wrap">
+        <CompanionSpot form="eye" className="spot-about" />
         <h2 ref={statement.attach} className="statement" data-track="About me">
           {STATEMENT.split(" ").map((word, index) => <span key={index}>{word} </span>)}
         </h2>

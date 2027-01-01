@@ -1,7 +1,7 @@
 /** Builds every shared object once and connects them. This is the only place that knows all the layers. */
-import ClipboardStore from "./application/ClipboardStore.js";
 import ContactFormStore from "./application/ContactFormStore.js";
 import ContentStore from "./application/ContentStore.js";
+import Store from "./application/Store.js";
 import { FORM_URL } from "./content/profile.js";
 import { PROJECTS } from "./content/projects.js";
 import { SKILLS } from "./content/skills.js";
@@ -24,8 +24,8 @@ export default class AppServices {
     this.frameLoop = new FrameLoop();
     this.scroller = new PageScroller({ frameLoop: this.frameLoop, viewport: this.viewport });
     this.trackerFocus = new TrackerFocus();
+    this.isLetterHere = new Store(true);
     this.contactForm = new ContactFormStore(new FormGateway(FORM_URL));
-    this.clipboard = new ClipboardStore(navigator.clipboard);
     this.projects = new ContentStore({
       repository: new ProjectRepository(api),
       fallback: Project.fromList(PROJECTS),

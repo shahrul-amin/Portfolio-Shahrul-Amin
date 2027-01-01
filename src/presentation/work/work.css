@@ -28,10 +28,10 @@
 .card-dim { position: absolute; inset: 0; background: var(--color-ink); opacity: 0; pointer-events: none; }
 
 @media (max-width: 760px) {
-  .cards > li { position: static; }
+  .cards > li { position: relative; top: 0; }
   .card { grid-template-columns: 1fr; min-height: 0; padding-bottom: 20px; }
 }
 
 @media (max-height: 560px), (prefers-reduced-motion: reduce) {
-  .cards > li { position: static; }
+  .cards > li { position: relative; top: 0; }
 }

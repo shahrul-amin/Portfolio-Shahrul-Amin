@@ -1,0 +1,22 @@
+/* The travelling 3D object: its layer, its dock in the margin and its places in each section. Small screens keep it in the bottom corner. */
+.companion { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.companion canvas { display: block; width: 100%; height: 100%; }
+
+.companion-dock {
+  --dock: max(44px, var(--gutter), (100vw - 1240px) / 2);
+  position: absolute;
+  top: calc(50% - var(--dock) / 2);
+  right: calc(var(--dock) * 0.12);
+  width: calc(var(--dock) * 0.76);
+  height: var(--dock);
+}
+
+.companion-spot { position: absolute; pointer-events: none; }
+.spot-about { top: 20px; right: var(--gutter); width: min(18vw, 256px); aspect-ratio: 1; }
+.spot-research { top: calc(var(--header) + 4px); right: calc(var(--gutter) + 2vw); width: min(18vw, 250px); height: min(25svh, 230px); }
+.spot-card { left: clamp(20px, 4vw, 56px); bottom: 14px; width: 120px; height: 120px; }
+.spot-tools { top: 52px; left: 0; width: 132px; height: 132px; }
+
+@media (max-width: 760px) {
+  .companion-spot, .companion-dock { position: fixed; inset: auto 12px 14px auto; width: 60px; height: 60px; }
+}

@@ -38,7 +38,7 @@ export default class TrackerController extends FrameController {
   update(elapsed, now) {
     if (!this.#needsUpdate(now)) return;
 
-    const target = this.#focus.isHidden ? null : this.#finder.find();
+    const target = this.#finder.find();
     if (!target) {
       this.#hide();
       return;
@@ -54,8 +54,8 @@ export default class TrackerController extends FrameController {
   }
 
   #needsUpdate(now) {
-    const { pointed, isHidden } = this.#focus;
-    const view = [this.#viewport.scrollY, this.#viewport.width, this.#viewport.height, isHidden].join();
+    const { pointed } = this.#focus;
+    const view = [this.#viewport.scrollY, this.#viewport.width, this.#viewport.height].join();
     const isRecent = now - this.#checkedAt < TrackerController.#IDLE_CHECK_MS;
     const isWanted = pointed && pointed !== this.#target?.element;
     if (this.#isSettled && !isWanted && view === this.#view && isRecent) return false;

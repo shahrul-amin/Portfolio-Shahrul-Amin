@@ -4,7 +4,7 @@ import MediaQuery from "./MediaQuery.js";
 export default class Viewport {
   reducedMotion = new MediaQuery("(prefers-reduced-motion: reduce)");
   smallScreen = new MediaQuery("(max-width: 760px)");
-  drawable = new MediaQuery("(hover: hover) and (pointer: fine) and (min-width: 761px)");
+  finePointer = new MediaQuery("(hover: hover) and (pointer: fine)");
   unpinned = new MediaQuery("(max-height: 560px), (prefers-reduced-motion: reduce)");
   unstacked = new MediaQuery("(max-width: 760px), (max-height: 560px), (prefers-reduced-motion: reduce)");
 

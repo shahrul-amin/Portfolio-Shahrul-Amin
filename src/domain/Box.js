@@ -1,4 +1,4 @@
-/** An immutable rectangle with the geometry that the tracker and the drawing game share. */
+/** An immutable rectangle with the geometry that the boxes and the 3D scenes share. */
 export default class Box {
   static #SIDES = ["x", "y", "width", "height"];
 
@@ -34,29 +34,8 @@ export default class Box {
     return this.y + this.height / 2;
   }
 
-  get area() {
-    return this.width * this.height;
-  }
-
-  get shortSide() {
-    return Math.min(this.width, this.height);
-  }
-
-  get longSide() {
-    return Math.max(this.width, this.height);
-  }
-
   expand(padding) {
     return new Box(this.x - padding, this.y - padding, this.width + padding * 2, this.height + padding * 2);
-  }
-
-  crop([left, top, right, bottom]) {
-    return new Box(
-      this.x + this.width * left,
-      this.y + this.height * top,
-      this.width * (right - left),
-      this.height * (bottom - top),
-    );
   }
 
   follow(from, to) {
@@ -69,14 +48,6 @@ export default class Box {
 
   distanceTo(other) {
     return Math.max(...Box.#SIDES.map((side) => Math.abs(this[side] - other[side])));
-  }
-
-  overlapWith(other) {
-    const width = Math.min(this.right, other.right) - Math.max(this.x, other.x);
-    const height = Math.min(this.bottom, other.bottom) - Math.max(this.y, other.y);
-    if (width <= 0 || height <= 0) return 0;
-    const shared = width * height;
-    return shared / (this.area + other.area - shared);
   }
 
   #mapSides(change) {

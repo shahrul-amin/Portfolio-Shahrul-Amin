@@ -1,9 +1,17 @@
 /** The Tools section: every skill by group. Pointing at one shows what it is. */
+import CompanionSpot from "../companion/CompanionSpot.jsx";
 import { useController } from "../core/useController.js";
 import { useServices } from "../core/useServices.js";
 import { useStore } from "../core/useStore.js";
 import { BOX_TONES } from "../tracker/boxTones.js";
 import ToolPointerController from "./ToolPointerController.js";
+
+const FORMS = {
+  "AI and machine learning": "chip",
+  "Computer vision": "camera",
+  "Cloud and DevOps": "cloud",
+  "Programming": "code",
+};
 
 const Tools = () => {
   const pointer = useController(ToolPointerController);
@@ -19,6 +27,7 @@ const Tools = () => {
           {skillGroups.map(({ name, skills }) => (
             <div key={name} className="tools-row">
               <h3 className="tools-group">{name}</h3>
+              <CompanionSpot form={FORMS[name] ?? "cube"} className="spot-tools" />
               <ul className="tools-list">
                 {skills.map(({ label, description }) => (
                   <li key={label} data-track={description} data-track-pad="6" data-track-on-point="">

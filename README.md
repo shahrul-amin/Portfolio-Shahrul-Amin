@@ -9,6 +9,7 @@ My portfolio website. The projects and skills shown on it are stored in Supabase
 - React 19.0.0
 - Vite 6.4.1
 - TailwindCSS 4.0.9
+- Three.js 0.188.0 (the 3D portrait, street, letter and travelling object)
 - Lenis 1.2.3 (smooth scroll)
 - Archivo variable font, self-hosted
 
@@ -37,6 +38,10 @@ supabase/            SQL for the database
 ```
 
 `domain` imports nothing from the other folders, and `application` imports nothing from `infrastructure` or `presentation`. React components only draw the page. Behaviour lives in controller classes, which extend `Controller` or `FrameController` in `src/presentation/core`.
+
+The travelling 3D object lives in `src/presentation/companion`. Each section has a `CompanionSpot` that says which form the object takes there, and CSS decides where the spot is. The forms are in `companion/forms`.
+
+The 3D parts extend `SceneController` in `src/presentation/three`. Three.js loads only when a 3D part comes near. Without WebGL, on a slow device, or when the visitor asks for less motion, the page shows the photo and a flat drawing instead.
 
 ## Installation
 
@@ -113,6 +118,6 @@ Apache License 2.0 - See [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-Reach out to me:
-- Email: shahrulamin8776@gmail.com
+Use the form on the site, or find me on:
+- LinkedIn: [shahrulaminn](https://www.linkedin.com/in/shahrulaminn)
 - GitHub: [@shahrul-amin](https://github.com/shahrul-amin)

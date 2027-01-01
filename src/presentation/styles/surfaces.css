@@ -1,4 +1,4 @@
-/* The five background colours. Each one sets its own text, button, link and focus colours, and the components read them. */
+/* The five background colours. Each one sets its own text, button, link and focus colours, and the components read them. The box tones colour the tracker box and the mouse brackets. */
 .on-taxi, .on-paper, .on-pale, .on-ink, .on-blue {
   background: var(--bg);
   color: var(--fg);
@@ -30,3 +30,8 @@
 
 .on-ink { --bg: var(--color-ink); }
 .on-blue { --bg: var(--color-blue); }
+
+.box-tone { --box: var(--color-blue); --on-box: var(--color-paper); }
+.box-tone[data-tone="taxi"] { --box: var(--color-taxi); --on-box: var(--color-ink); }
+.box-tone[data-tone="ink"] { --box: var(--color-ink); --on-box: var(--color-paper); }
+.box-tone[data-tone="paper"] { --box: var(--color-paper); --on-box: var(--color-blue); }

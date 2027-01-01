@@ -47,20 +47,14 @@
 .hero-portrait {
   display: block;
   width: auto;
-  height: 84svh;
+  height: min(84svh, 58vw);
   min-height: 430px;
   max-width: none;
   user-select: none;
 }
 
-.hero-invite { position: absolute; left: 0; right: 0; bottom: 20px; pointer-events: none; }
-
-.wrap-hero {
-  max-width: calc(1480px + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  font-weight: 600;
-}
+.portrait-stage { position: absolute; inset: 0; pointer-events: none; }
+.portrait-stage canvas { display: block; width: 100%; height: 100%; }
 
 @media (max-width: 760px) {
   .hero { height: auto; min-height: 100svh; }

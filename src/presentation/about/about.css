@@ -1,4 +1,6 @@
 /* The About section. */
+.about-wrap { position: relative; }
+
 .statement {
   max-width: 21ch;
   font-size: clamp(30px, 4.9vw, 74px);

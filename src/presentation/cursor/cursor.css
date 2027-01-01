@@ -1,0 +1,24 @@
+/* The mouse: a pixel arrow in the site colours, the brackets around it and the trail. */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url("/images/cursor/arrow.svg") 1 1, auto; }
+  a, button { cursor: url("/images/cursor/link.svg") 1 1, pointer; }
+}
+
+.cursor { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+
+.cursor-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+  will-change: transform, width, height;
+}
+
+.cursor-frame i { position: absolute; width: 11px; height: 11px; border: 0 solid var(--box); transition: border-color 0.2s linear; }
+.cursor-frame i:nth-of-type(1) { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.cursor-frame i:nth-of-type(2) { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.cursor-frame i:nth-of-type(3) { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.cursor-frame i:nth-of-type(4) { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+.cursor-pixel { position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; background: var(--box); opacity: 0; }

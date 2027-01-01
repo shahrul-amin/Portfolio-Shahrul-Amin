@@ -1,11 +1,11 @@
 /** The contact form. It clears when the message is sent and keeps the text when it is not. */
-import { EMAIL, FORM_URL } from "../../content/profile.js";
+import { FORM_URL } from "../../content/profile.js";
 import { useServices } from "../core/useServices.js";
 import { useStore } from "../core/useStore.js";
 
 const RESULTS = {
   sent: "Message sent. Thank you.",
-  error: `Your message was not sent. Try again, or email me at ${EMAIL}.`,
+  error: "Your message was not sent. Try again, or write to me on LinkedIn.",
 };
 
 const ContactForm = () => {

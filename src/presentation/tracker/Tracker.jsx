@@ -6,7 +6,7 @@ const Tracker = () => {
   const tracker = useController(TrackerController);
 
   return (
-    <div ref={tracker.attach} className="tracker" aria-hidden="true">
+    <div ref={tracker.attach} className="tracker box-tone" aria-hidden="true">
       <i /><i /><i /><i />
       <span data-part="label" className="tracker-label" />
     </div>

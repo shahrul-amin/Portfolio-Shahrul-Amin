@@ -1,11 +1,12 @@
 /** The Research section: three steps, the links to the paper, and the drawing that changes with each step. */
 import { PAPER, STEPS } from "../../content/research.js";
+import CompanionSpot from "../companion/CompanionSpot.jsx";
 import { useController } from "../core/useController.js";
 import { useServices } from "../core/useServices.js";
 import { useStore } from "../core/useStore.js";
 import { BOX_TONES } from "../tracker/boxTones.js";
 import ResearchController from "./ResearchController.js";
-import StreetScene from "./scene/StreetScene.jsx";
+import StreetFigure from "./StreetFigure.jsx";
 
 const Research = () => {
   const research = useController(ResearchController);
@@ -23,6 +24,7 @@ const Research = () => {
       aria-labelledby="research-heading"
     >
       <div className="research-pin wrap">
+        <CompanionSpot form="drone" className="spot-research" />
         <h2 id="research-heading" className="type-section" data-track="Published research">
           Learn new things, keep the old ones
         </h2>
@@ -54,7 +56,7 @@ const Research = () => {
             <p className="research-paper">{PAPER.citation}</p>
           </div>
 
-          <StreetScene step={step} />
+          <StreetFigure step={step} />
         </div>
       </div>
     </section>

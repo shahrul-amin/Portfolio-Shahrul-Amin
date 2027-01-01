@@ -1,4 +1,6 @@
-/* The Contact section: email, form and footer links. */
+/* The Contact section: the form, the place for the 3D letter and the footer links. */
+.contact { position: relative; padding-bottom: 32px; overflow: hidden; }
+
 .contact-heading {
   max-width: 14ch;
   font-size: clamp(40px, 8.2vw, 128px);
@@ -6,16 +8,13 @@
   font-stretch: 118%;
 }
 
-.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; margin-top: clamp(64px, 7vw, 104px); }
+.contact-body { display: grid; gap: 24px clamp(32px, 5vw, 72px); margin-top: clamp(56px, 6vw, 88px); }
+.letter-spot { display: none; }
+.has-letter .letter-spot { display: block; order: -1; height: 230px; }
+.letter-stage { position: absolute; inset: 0; pointer-events: none; }
+.letter-stage canvas { display: block; width: 100%; height: 100%; }
 
-.contact-email a {
-  font-size: clamp(17px, 5vw, 62px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 820px; margin-top: clamp(64px, 8vw, 112px); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; max-width: 820px; }
 .form-wide { grid-column: 1 / -1; }
 .form label { display: block; margin-bottom: 8px; font-weight: 700; }
 
@@ -36,7 +35,11 @@ textarea.field { min-height: 168px; resize: vertical; }
 
 .foot { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: clamp(72px, 9vw, 128px); }
 .foot li:last-child { margin-left: auto; }
-.contact { padding-bottom: 32px; }
+
+@media (min-width: 1100px) {
+  .contact-body.has-letter { grid-template-columns: minmax(0, 820px) minmax(0, 1fr); }
+  .has-letter .letter-spot { order: 0; height: auto; }
+}
 
 @media (max-width: 760px) {
   .form { grid-template-columns: 1fr; }

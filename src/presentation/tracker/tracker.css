@@ -1,7 +1,5 @@
 /* The travelling bounding box. Its colour comes from the surface under its target. */
 .tracker {
-  --box: var(--color-blue);
-  --on-box: var(--color-paper);
   position: fixed;
   top: 0;
   left: 0;
@@ -12,10 +10,6 @@
   will-change: transform, width, height;
   transition: opacity 0.2s linear, border-color 0.2s linear;
 }
-
-.tracker[data-tone="taxi"] { --box: var(--color-taxi); --on-box: var(--color-ink); }
-.tracker[data-tone="ink"] { --box: var(--color-ink); --on-box: var(--color-paper); }
-.tracker[data-tone="paper"] { --box: var(--color-paper); --on-box: var(--color-blue); }
 
 .tracker i {
   position: absolute;
