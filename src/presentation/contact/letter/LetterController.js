@@ -1,4 +1,4 @@
-/** Feeds the 3D letter: what is typed in the form, whether it is being sent, the mouse position and the place for the letter. */
+/** Feeds the 3D letter once the blocks have built it: what is typed in the form, whether it is being sent, the mouse position and the place for the letter. */
 import Box from "../../../domain/Box.js";
 import SceneController from "../../three/SceneController.js";
 
@@ -6,14 +6,12 @@ export default class LetterController extends SceneController {
   #section;
   #form;
   #contactForm;
-  #isLetterHere;
   #text = { name: "", message: "" };
   #look = { x: 0, y: 0 };
 
   constructor(services) {
     super(services);
     this.#contactForm = services.contactForm;
-    this.#isLetterHere = services.isLetterHere;
   }
 
   onAttach() {
@@ -32,12 +30,11 @@ export default class LetterController extends SceneController {
   }
 
   updateScene(scene, elapsed) {
-    scene.update(elapsed, {
+    scene.update(this.isBuilding ? 0 : elapsed, {
       status: this.#contactForm.getSnapshot(),
       text: this.#text,
       look: this.#look,
       spot: this.#measureSpot(),
-      isHere: this.#isLetterHere.getSnapshot(),
     });
   }
 

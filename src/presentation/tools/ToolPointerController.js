@@ -1,11 +1,13 @@
-/** Sends the tracker box to the tool under the pointer. After a tap, the box stays there until another tool is tapped. */
+/** Sends the tracker box to the tool that is tapped. With a mouse the brackets around the mouse do this, unless the visitor asks for less motion. */
 import Controller from "../core/Controller.js";
 
 export default class ToolPointerController extends Controller {
   #trackerFocus;
+  #viewport;
 
-  constructor({ trackerFocus }) {
+  constructor({ trackerFocus, viewport }) {
     super();
+    this.#viewport = viewport;
     this.#trackerFocus = trackerFocus;
   }
 
@@ -16,6 +18,7 @@ export default class ToolPointerController extends Controller {
   }
 
   #point = (event) => {
+    if (event.pointerType === "mouse" && !this.#viewport.reducedMotion.matches) return;
     this.#trackerFocus.pointAt(event.target.closest("[data-track-on-point]"));
   };
 

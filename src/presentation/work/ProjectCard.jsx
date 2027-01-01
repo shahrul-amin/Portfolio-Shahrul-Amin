@@ -3,7 +3,7 @@ import { BOX_TONES } from "../tracker/boxTones.js";
 
 const SURFACES = { blue: "blue", yellow: "taxi", pale: "pale", black: "ink" };
 
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, arrival }) => {
   const { title, summary, builtWith, kind, image, link } = project;
   const surface = SURFACES[project.cardColor] ?? "pale";
 
@@ -16,7 +16,7 @@ const ProjectCard = ({ project }) => {
         <a href={link} className="btn">View {title} on GitHub</a>
       </div>
 
-      <img src={image} alt={`Screenshot of ${title}`} loading="lazy" />
+      <img src={image} alt={`Screenshot of ${title}`} loading="lazy" data-picture="screenshot" data-arrive={arrival} />
       <div className="card-dim" />
     </article>
   );

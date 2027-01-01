@@ -1,10 +1,10 @@
-/** Moves the brackets around the mouse. On links, buttons and fields they open up to the size of that element, like a detector that has found something. */
+/** Moves the brackets around the mouse. On links, buttons, fields and tools they open up to the size of that element, like a detector that has found something. Tools also get a label. */
 import Box from "../../domain/Box.js";
 import FrameController from "../core/FrameController.js";
 import PixelTrail from "./PixelTrail.js";
 
 export default class CursorController extends FrameController {
-  static #TARGETS = "a, button:not(:disabled), .field";
+  static #TARGETS = "a, button:not(:disabled), .field, [data-track-on-point]";
   static #ARROW = { x: -11, y: -7, width: 40, height: 44 };
   static #PADDING = 6;
   static #SQUEEZE = -5;
@@ -12,6 +12,7 @@ export default class CursorController extends FrameController {
 
   #viewport;
   #frame;
+  #label;
   #trail;
   #point = null;
   #target = null;
@@ -27,6 +28,7 @@ export default class CursorController extends FrameController {
 
   onAttach() {
     this.#frame = this.part("frame");
+    this.#label = this.part("cursor-label");
     this.#trail = new PixelTrail(this.part("pixels"));
     this.listen(window, "pointermove", this.#move);
     this.listen(window, "pointerdown", this.#press);
@@ -75,6 +77,7 @@ export default class CursorController extends FrameController {
 
   #look(element) {
     this.#target = element?.closest(CursorController.#TARGETS) ?? null;
+    this.#label.textContent = this.#target?.dataset.track ?? "";
     this.#tone = element?.closest("[data-tone]")?.dataset.tone ?? "blue";
   }
 

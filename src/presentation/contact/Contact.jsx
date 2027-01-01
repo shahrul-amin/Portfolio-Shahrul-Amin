@@ -1,6 +1,7 @@
-/** The Contact section: the form with the 3D letter next to it, and links. */
+/** The Contact section: the form, links and, where there is room next to the form, the 3D letter. */
 import { CV, SOCIALS } from "../../content/profile.js";
 import { useController } from "../core/useController.js";
+import { useServices } from "../core/useServices.js";
 import { useStore } from "../core/useStore.js";
 import { BOX_TONES } from "../tracker/boxTones.js";
 import ContactForm from "./ContactForm.jsx";
@@ -8,6 +9,8 @@ import LetterController from "./letter/LetterController.js";
 
 const Contact = () => {
   const letter = useController(LetterController);
+  const { viewport } = useServices();
+  const isSmall = useStore(viewport.smallScreen);
   const hasLetter = useStore(letter.isReady);
 
   return (
@@ -17,7 +20,16 @@ const Contact = () => {
 
         <div className={`contact-body ${hasLetter ? "has-letter" : ""}`}>
           <ContactForm />
-          <div data-part="letter-spot" data-form="letter" className="letter-spot" />
+          {!isSmall && (
+            <div
+              data-part="letter-spot"
+              data-picture="letter"
+              data-place="letter-stage"
+              data-mark="contact-heading"
+              data-arrive="1.3 0.32"
+              className="letter-spot"
+            />
+          )}
         </div>
 
         <ul className="foot" aria-label="Links">
@@ -27,7 +39,7 @@ const Contact = () => {
         </ul>
       </div>
 
-      <div ref={letter.attach} className="letter-stage" aria-hidden="true" />
+      {!isSmall && <div id="letter-stage" ref={letter.attach} className="letter-stage" aria-hidden="true" />}
     </section>
   );
 };

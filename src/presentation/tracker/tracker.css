@@ -23,7 +23,7 @@
 .tracker i:nth-of-type(3) { bottom: -6px; left: -6px; }
 .tracker i:nth-of-type(4) { bottom: -6px; right: -6px; }
 
-.tracker-label {
+.box-label {
   position: absolute;
   right: -3px;
   bottom: calc(100% + 3px);

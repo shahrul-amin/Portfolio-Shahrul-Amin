@@ -22,3 +22,5 @@
 .cursor-frame i:nth-of-type(4) { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
 
 .cursor-pixel { position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; background: var(--box); opacity: 0; }
+.cursor-frame .box-label { right: auto; left: 0; bottom: calc(100% + 2px); }
+.box-label:empty { display: none; }

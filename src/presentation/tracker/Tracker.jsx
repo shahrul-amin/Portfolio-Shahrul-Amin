@@ -8,7 +8,7 @@ const Tracker = () => {
   return (
     <div ref={tracker.attach} className="tracker box-tone" aria-hidden="true">
       <i /><i /><i /><i />
-      <span data-part="label" className="tracker-label" />
+      <span data-part="label" className="box-label" />
     </div>
   );
 };

@@ -1,6 +1,5 @@
 /** The Research section: three steps, the links to the paper, and the drawing that changes with each step. */
 import { PAPER, STEPS } from "../../content/research.js";
-import CompanionSpot from "../companion/CompanionSpot.jsx";
 import { useController } from "../core/useController.js";
 import { useServices } from "../core/useServices.js";
 import { useStore } from "../core/useStore.js";
@@ -24,7 +23,6 @@ const Research = () => {
       aria-labelledby="research-heading"
     >
       <div className="research-pin wrap">
-        <CompanionSpot form="drone" className="spot-research" />
         <h2 id="research-heading" className="type-section" data-track="Published research">
           Learn new things, keep the old ones
         </h2>

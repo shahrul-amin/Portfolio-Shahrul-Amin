@@ -31,6 +31,10 @@ export default class SceneController extends FrameController {
     super.onAttach();
   }
 
+  get isBuilding() {
+    return this.element.dataset.built === "false";
+  }
+
   async createScene() {
     throw new Error(`${this.constructor.name} must implement createScene`);
   }

@@ -1,6 +1,8 @@
-/* The project cards. They stack while scrolling, except on small or short screens and with reduced motion. */
+/* The project cards. They stack while scrolling, except on small or short screens and with reduced motion. On tall screens the last card stays a little longer. */
+.work-heading { max-width: 11ch; font-size: clamp(34px, 5vw, 76px); }
 .cards { display: grid; gap: 32px; margin-top: clamp(40px, 5vw, 72px); }
 .cards > li { position: sticky; top: calc(var(--header) + 20px); }
+.cards::after { content: ""; height: max(0px, 60svh - 430px); }
 
 .card {
   position: relative;
@@ -28,10 +30,10 @@
 .card-dim { position: absolute; inset: 0; background: var(--color-ink); opacity: 0; pointer-events: none; }
 
 @media (max-width: 760px) {
-  .cards > li { position: relative; top: 0; }
   .card { grid-template-columns: 1fr; min-height: 0; padding-bottom: 20px; }
 }
 
-@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+@media (max-width: 760px), (max-height: 560px), (prefers-reduced-motion: reduce) {
   .cards > li { position: relative; top: 0; }
+  .cards::after { display: none; }
 }

@@ -1,0 +1,27 @@
+/* The layer where the blocks are drawn, and the lane that sections keep free for them on the right. Text never enters the lane, and the layer leaves the text side out. Small screens have no lane and no objects. */
+.blocks { position: fixed; inset: 0 0 auto 38vw; height: 100lvh; z-index: 15; pointer-events: none; }
+.blocks canvas { display: block; width: 100%; height: 100%; }
+
+[data-built="false"] { opacity: 0; }
+
+.lanes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36%); grid-auto-flow: dense; column-gap: clamp(32px, 4vw, 64px); }
+.lanes > * { grid-column: 1; }
+.lanes > .lane { grid-column: 2; grid-row: 1 / span 9; }
+
+.spot {
+  --spot: min(33vw, 430px, 58svh);
+  position: sticky;
+  top: calc(50svh + (var(--header) - var(--spot)) / 2);
+  width: var(--spot);
+  height: var(--spot);
+  margin-inline: auto;
+}
+
+.spot img { width: 100%; height: 100%; object-fit: contain; }
+:root:has(.blocks canvas) .spot img { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .blocks { left: 0; }
+  .lanes { display: block; }
+  .lanes > .lane { display: none; }
+}

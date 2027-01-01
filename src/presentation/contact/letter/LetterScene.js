@@ -1,4 +1,4 @@
-/** Shows the letter next to the form, once the travelling object has turned into it. It folds into a plane while the message is sent, flies off when it has been sent, and opens again if sending fails. */
+/** Shows the letter next to the form. It folds into a plane while the message is sent, flies off when it has been sent, and opens again if sending fails. */
 import { DirectionalLight, Euler, HemisphereLight, Quaternion, Vector3 } from "three";
 import Ease from "../../three/Ease.js";
 import Stage from "../../three/Stage.js";
@@ -15,7 +15,6 @@ export default class LetterScene {
   #letter = new Letter();
   #fold = new Ease(0, 260);
   #arrival = new Ease(1, 300);
-  #presence = new Ease(0, 110);
   #lookX = new Ease(0, 200);
   #lookY = new Ease(0, 200);
   #flight = null;
@@ -34,7 +33,7 @@ export default class LetterScene {
     return this.#stage.canvas;
   }
 
-  update(elapsed, { status, text, look, spot, isHere }) {
+  update(elapsed, { status, text, look, spot }) {
     this.#age += elapsed;
     this.#stage.fit();
     this.#stage.matchPixels(spot.centerX, spot.centerY);
@@ -53,9 +52,7 @@ export default class LetterScene {
     if (this.#flight) this.#fly(elapsed);
     else this.#rest(elapsed, home, size, look);
 
-    if (isHere) this.#presence.jump(1);
-    else this.#presence.goal = 0;
-    this.#letter.model.scale.setScalar(Math.max(size * this.#presence.update(elapsed), 1e-4));
+    this.#letter.model.scale.setScalar(size);
     this.#stage.render();
   }
 

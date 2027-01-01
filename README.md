@@ -9,7 +9,7 @@ My portfolio website. The projects and skills shown on it are stored in Supabase
 - React 19.0.0
 - Vite 6.4.1
 - TailwindCSS 4.0.9
-- Three.js 0.188.0 (the 3D portrait, street, letter and travelling object)
+- Three.js 0.188.0 (the blocks, the street and the letter)
 - Lenis 1.2.3 (smooth scroll)
 - Archivo variable font, self-hosted
 
@@ -39,9 +39,20 @@ supabase/            SQL for the database
 
 `domain` imports nothing from the other folders, and `application` imports nothing from `infrastructure` or `presentation`. React components only draw the page. Behaviour lives in controller classes, which extend `Controller` or `FrameController` in `src/presentation/core`.
 
-The travelling 3D object lives in `src/presentation/companion`. Each section has a `CompanionSpot` that says which form the object takes there, and CSS decides where the spot is. The forms are in `companion/forms`.
+### The blocks
 
-The 3D parts extend `SceneController` in `src/presentation/three`. Three.js loads only when a 3D part comes near. Without WebGL, on a slow device, or when the visitor asks for less motion, the page shows the photo and a flat drawing instead.
+One set of 3200 blocks builds everything that moves down the page: the portrait, the eye, the street, each project screenshot, the objects in Tools and the letter. The code is in `src/presentation/blocks`.
+
+- `Journey` reads the stations from the page. A station is any element with `data-form` (a 3D object) or `data-picture` (an image or the canvas of another scene).
+- `data-arrive="1.25 0.7"` says when the blocks build it: from when its middle is at 1.25 screen heights until it is at 0.7. `data-place` names another element to build in, and `data-mark` names another element to measure.
+- The scroll position drives every step, so it also runs backwards. Once a picture is complete, the real one is shown and the blocks are hidden.
+- The objects are described in `blocks/forms`. `Spot` keeps a place free for one, in the `lane` on the right. Text stays out of the lane.
+
+Screens up to 760px wide have no portrait, no objects and no letter. There the blocks build only the street and the screenshots.
+
+### 3D
+
+The 3D parts extend `SceneController` in `src/presentation/three`. Three.js loads only when a 3D part comes near. Without a graphics card, `Stage` draws fewer pixels. Without WebGL, on a device that draws too slowly, or when the visitor asks for less motion, the page shows the photo, still pictures of the objects and a flat drawing of the street.
 
 ## Installation
 

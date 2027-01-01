@@ -20,6 +20,10 @@ export default class Viewport {
     return window.scrollY;
   }
 
+  get scrollEnd() {
+    return document.documentElement.scrollHeight - this.height;
+  }
+
   get headerHeight() {
     return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header"));
   }

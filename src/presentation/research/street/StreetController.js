@@ -1,4 +1,4 @@
-/** Runs the 3D street: the scroll position and the mouse move the camera, and each box is placed where its object appears on screen. */
+/** Runs the 3D street, which waits while the blocks are building it: the scroll position and the mouse move the camera, and each box is placed where its object appears on screen. */
 import Interval from "../../../domain/Interval.js";
 import SceneController from "../../three/SceneController.js";
 
@@ -20,7 +20,7 @@ export default class StreetController extends SceneController {
   }
 
   updateScene(scene, elapsed) {
-    scene.update(elapsed, { height: this.#measureProgress(), look: this.#look });
+    scene.update(elapsed, { height: this.#measureProgress(), look: this.#look, isPaused: this.isBuilding });
     scene.measureActors().forEach((box, index) => this.#place(this.#boxes[index], box));
   }
 
@@ -42,6 +42,6 @@ export default class StreetController extends SceneController {
   }
 
   #point = (event) => {
-    if (event.pointerType === "mouse") this.#look = (event.clientX / this.viewport.width) * 2 - 1;
+    if (event.pointerType === "mouse" && !this.isBuilding) this.#look = (event.clientX / this.viewport.width) * 2 - 1;
   };
 }

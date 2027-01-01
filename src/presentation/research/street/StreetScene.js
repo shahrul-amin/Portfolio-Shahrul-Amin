@@ -39,10 +39,10 @@ export default class StreetScene {
     return this.#stage.canvas;
   }
 
-  update(elapsed, view) {
+  update(elapsed, { isPaused, ...view }) {
     this.#stage.fit();
-    this.#actors.forEach((actor) => actor.move(elapsed / 1000));
-    this.#drone.update(elapsed, view);
+    if (!isPaused) this.#actors.forEach((actor) => actor.move(elapsed / 1000));
+    this.#drone.update(isPaused ? Infinity : elapsed, view);
     this.#stage.render();
   }
 

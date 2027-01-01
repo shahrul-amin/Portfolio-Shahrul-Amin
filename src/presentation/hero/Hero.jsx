@@ -1,11 +1,14 @@
-/** The first screen: name, one sentence, two links and the portrait. */
+/** The first screen: name, one sentence, two links and, where there is room next to them, the portrait. */
 import { GITHUB } from "../../content/profile.js";
 import { useController } from "../core/useController.js";
+import { useServices } from "../core/useServices.js";
+import { useStore } from "../core/useStore.js";
 import HeroNameController from "./HeroNameController.js";
-import PortraitStage from "./portrait/PortraitStage.jsx";
 
 const Hero = () => {
   const heroName = useController(HeroNameController);
+  const { viewport } = useServices();
+  const isSmall = useStore(viewport.smallScreen);
 
   return (
     <section id="top" ref={heroName.attach} tabIndex={-1} className="hero on-taxi" data-tone="blue" aria-label="Introduction">
@@ -26,10 +29,9 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="hero-figure">
+        {!isSmall && (
           <img
-            data-part="portrait"
-            data-form="portrait"
+            data-picture="portrait"
             src="/images/portrait.webp"
             width={999}
             height={1449}
@@ -41,10 +43,8 @@ const Hero = () => {
             data-track-element=""
             data-track-pad="0"
           />
-        </div>
+        )}
       </div>
-
-      <PortraitStage />
     </section>
   );
 };

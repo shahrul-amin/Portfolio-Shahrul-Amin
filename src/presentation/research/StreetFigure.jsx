@@ -17,7 +17,7 @@ const StreetFigure = ({ step }) => {
 
   return (
     <figure className="scene">
-      <div ref={street.attach} className={`scene-view ${isReady ? "is-3d" : ""}`} role="img" aria-label={DESCRIPTIONS[step]}>
+      <div ref={street.attach} className={`scene-view ${isReady ? "is-3d" : ""}`} data-picture="street" data-arrive="1.3 0.66" role="img" aria-label={DESCRIPTIONS[step]}>
         <StreetDrawing step={step} />
         <div data-part="stage" className="scene-stage" />
         <ActorBoxes step={step} />

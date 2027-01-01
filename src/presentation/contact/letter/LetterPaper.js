@@ -1,9 +1,11 @@
-/** The writing on the letter: ruled lines, who it is to, what the visitor has typed and who it is from. It stays in the browser. */
+/** The writing on the letter: ruled lines, who it is to, what the visitor has typed and who it is from. It stays in the browser. The outer edge is clear, so the sheet has smooth sides. */
 import { CanvasTexture, SRGBColorSpace } from "three";
 
 export default class LetterPaper {
   static #WIDTH = 640;
   static #HEIGHT = 905;
+  static #EDGE = 9;
+  static #BORDER = 9;
   static #MARGIN = 58;
   static #FIRST_LINE = 200;
   static #LINE = 58;
@@ -44,15 +46,18 @@ export default class LetterPaper {
 
   #drawSheet() {
     const context = this.#context;
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, LetterPaper.#WIDTH, LetterPaper.#HEIGHT);
-    context.strokeStyle = LetterPaper.#INK;
-    context.lineWidth = 14;
-    context.strokeRect(0, 0, LetterPaper.#WIDTH, LetterPaper.#HEIGHT);
+    context.clearRect(0, 0, LetterPaper.#WIDTH, LetterPaper.#HEIGHT);
+    this.#fillInside(LetterPaper.#EDGE, LetterPaper.#INK);
+    this.#fillInside(LetterPaper.#EDGE + LetterPaper.#BORDER, "#ffffff");
     context.fillStyle = LetterPaper.#RULE;
     for (let index = 0; index < LetterPaper.#LINES; index += 1) {
       context.fillRect(LetterPaper.#MARGIN, this.#lineY(index) + 14, this.#textWidth, 4);
     }
+  }
+
+  #fillInside(inset, color) {
+    this.#context.fillStyle = color;
+    this.#context.fillRect(inset, inset, LetterPaper.#WIDTH - inset * 2, LetterPaper.#HEIGHT - inset * 2);
   }
 
   get #textWidth() {

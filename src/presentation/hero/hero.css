@@ -1,4 +1,4 @@
-/* The first screen: the name on the left and the portrait on the right. */
+/* The first screen: the name on the left and the portrait on the right. Small screens have no portrait. */
 .hero {
   position: relative;
   height: 100svh;
@@ -42,10 +42,10 @@
 
 .hero-line { max-width: 34ch; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; font-weight: 500; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
-.hero-figure { position: relative; align-self: end; justify-self: center; }
-
 .hero-portrait {
   display: block;
+  align-self: end;
+  justify-self: center;
   width: auto;
   height: min(84svh, 58vw);
   min-height: 430px;
@@ -53,14 +53,9 @@
   user-select: none;
 }
 
-.portrait-stage { position: absolute; inset: 0; pointer-events: none; }
-.portrait-stage canvas { display: block; width: 100%; height: 100%; }
-
 @media (max-width: 760px) {
-  .hero { height: auto; min-height: 100svh; }
-  .hero-grid { display: flex; flex-direction: column; gap: 56px; min-height: 100svh; }
-  .hero-text { padding: 32px 0 0; gap: 22px; }
+  .hero { height: auto; min-height: min(72svh, 620px); }
+  .hero-grid { display: flex; min-height: inherit; }
+  .hero-text { padding: 32px 0; gap: 26px; }
   .hero-name { font-size: min(17.5vw, 23svh); }
-  .hero-figure { margin-top: auto; align-self: center; }
-  .hero-portrait { height: auto; width: min(66vw, 320px); min-height: 0; }
 }

@@ -1,7 +1,7 @@
-/** The page: header, sections in order, and the things that move over them: the 3D object, the tracker box and the mouse effect. */
+/** The page: header, sections in order, and the things that move over them: the 3D blocks, the tracker box and the mouse effect. */
 import About from "./about/About.jsx";
+import Blocks from "./blocks/Blocks.jsx";
 import Contact from "./contact/Contact.jsx";
-import Companion from "./companion/Companion.jsx";
 import { useController } from "./core/useController.js";
 import { useServices } from "./core/useServices.js";
 import { useStore } from "./core/useStore.js";
@@ -31,7 +31,7 @@ const App = () => {
         <Tools />
         <Contact />
       </main>
-      <Companion />
+      <Blocks />
       <Tracker />
       {hasMouse && <Cursor />}
     </div>

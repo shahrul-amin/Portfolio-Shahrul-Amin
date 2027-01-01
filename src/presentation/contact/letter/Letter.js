@@ -12,7 +12,7 @@ export default class Letter {
 
   constructor() {
     const { geometry } = this.#sheet;
-    const front = new MeshLambertMaterial({ map: this.#paper.texture });
+    const front = new MeshLambertMaterial({ map: this.#paper.texture, transparent: true });
     const back = new MeshLambertMaterial({ color: "#eef2ff", side: BackSide });
     [front, back].forEach((material) => {
       const mesh = new Mesh(geometry, material);

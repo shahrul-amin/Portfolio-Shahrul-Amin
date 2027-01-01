@@ -1,4 +1,4 @@
-/** A shape made of coloured blocks on a grid. `build` keeps only the blocks that can be seen, centres the shape and makes it fit a size of one from every side. */
+/** A shape made of coloured blocks on a grid. `split` makes the blocks finer. `build` keeps the blocks that can be seen, from top to bottom, and makes the shape fit a size of one from every side. */
 export default class VoxelModel {
   static #LETTERS = { k: "ink", w: "paper", y: "taxi", b: "blue", p: "pale", r: "road", g: "glass" };
   static #SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
@@ -51,8 +51,17 @@ export default class VoxelModel {
     return this;
   }
 
+  split(parts) {
+    const whole = [...this.#blocks.values()];
+    this.#blocks.clear();
+    whole.forEach(({ x, y, z, color }) => this.box([x * parts, y * parts, z * parts], [parts, parts, parts], color));
+    return this;
+  }
+
   build() {
-    const visible = [...this.#blocks.values()].filter((block) => this.#isVisible(block));
+    const visible = [...this.#blocks.values()]
+      .filter((block) => this.#isVisible(block))
+      .sort((a, b) => b.y - a.y || a.x - b.x || a.z - b.z);
     const [x, y, z] = ["x", "y", "z"].map((axis) => this.#measure(visible, axis));
     const reach = Math.max(...visible.map((block) => Math.hypot(block.x - x.middle, block.z - z.middle)));
     const cell = 1 / Math.max(reach * 2 + 1, y.length);
